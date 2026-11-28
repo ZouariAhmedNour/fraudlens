@@ -1,7 +1,7 @@
 [project]
 name = "fraudlens"
 version = "0.1.0"
-description = "Add your description here"
+description = "End-to-end data & ML platform for credit card fraud detection on GCP"
 readme = "README.md"
 authors = [
     { name = "ZouariAhmedNour", email = "zouariahmednour@gmail.com" }
