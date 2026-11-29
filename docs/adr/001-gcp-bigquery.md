@@ -1,6 +1,6 @@
 # ADR-001 : GCP et BigQuery comme entrepôt de données
 
-- Statut : accepté
+- Statut : remplacé par [ADR-004](004-local-platform.md)
 - Date : 2026-11-28
 
 ## Contexte
