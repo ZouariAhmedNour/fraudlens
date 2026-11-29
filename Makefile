@@ -1,4 +1,15 @@
-.PHONY: install lint format test up down ps logs s3-ls
+-include .env
+export
+
+TF_DIR := infra/terraform
+export AWS_ACCESS_KEY_ID = $(S3_ACCESS_KEY)
+export AWS_SECRET_ACCESS_KEY = $(S3_SECRET_KEY)
+export TF_VAR_pg_admin_user = $(POSTGRES_USER)
+export TF_VAR_pg_admin_password = $(POSTGRES_PASSWORD)
+export TF_VAR_pg_port = $(POSTGRES_PORT)
+export TF_VAR_pg_database = $(POSTGRES_DB)
+
+.PHONY: install lint format test up down ps logs s3-ls tf-init tf-plan tf-apply tf-fmt tf-output
 
 install:
 	uv sync
@@ -31,3 +42,18 @@ s3-ls:
 
 bootstrap:
 	docker compose run --rm aws s3api head-bucket --bucket tfstate || docker compose run --rm aws s3 mb s3://tfstate
+
+tf-init:
+	terraform -chdir=$(TF_DIR) init
+
+tf-plan:
+	terraform -chdir=$(TF_DIR) plan
+
+tf-apply:
+	terraform -chdir=$(TF_DIR) apply
+
+tf-fmt:
+	terraform fmt -recursive infra
+
+tf-output:
+	terraform -chdir=$(TF_DIR) output -json role_passwords
