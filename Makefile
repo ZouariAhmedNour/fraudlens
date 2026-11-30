@@ -57,3 +57,7 @@ tf-fmt:
 
 tf-output:
 	terraform -chdir=$(TF_DIR) output -json role_passwords
+
+check-data:
+	uv run python -m fraudlens.contracts data/raw/fraudTrain.csv
+	uv run python -m fraudlens.contracts data/raw/fraudTest.csv
