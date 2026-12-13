@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.11"
 dependencies = [
     "boto3>=1.44.23",
+    "confluent-kafka>=2.16.2",
     "dbt-postgres>=1.11.0",
     "pandas>=3.1.2",
     "pandera>=0.36.0",
