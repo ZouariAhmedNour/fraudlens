@@ -7,6 +7,10 @@ sources:
     tables:
       - name: transactions
         description: Une ligne par transaction Sparkov, telle que reçue.
+        data_tests:
+          - elementary.schema_changes:
+              config:
+                severity: warn
         loaded_at_field: loaded_at
         freshness:
           warn_after: { count: 1, period: day }

@@ -1,16 +1,17 @@
 locals {
-  schemas = toset(["raw", "staging", "marts", "ml"])
+  schemas = toset(["raw", "staging", "marts", "ml", "elementary"])
   roles   = toset(["ingestion", "dbt", "api"])
 
   # Droits sur les schémas : USAGE = voir le schéma, CREATE = y créer des tables
   schema_grants = {
-    ingestion_raw = { role = "ingestion", schema = "raw", privileges = ["USAGE", "CREATE"] }
-    dbt_raw       = { role = "dbt", schema = "raw", privileges = ["USAGE"] }
-    dbt_staging   = { role = "dbt", schema = "staging", privileges = ["USAGE", "CREATE"] }
-    dbt_marts     = { role = "dbt", schema = "marts", privileges = ["USAGE", "CREATE"] }
-    dbt_ml        = { role = "dbt", schema = "ml", privileges = ["USAGE", "CREATE"] }
-    api_marts     = { role = "api", schema = "marts", privileges = ["USAGE"] }
-    api_ml        = { role = "api", schema = "ml", privileges = ["USAGE"] }
+    ingestion_raw  = { role = "ingestion", schema = "raw", privileges = ["USAGE", "CREATE"] }
+    dbt_raw        = { role = "dbt", schema = "raw", privileges = ["USAGE"] }
+    dbt_staging    = { role = "dbt", schema = "staging", privileges = ["USAGE", "CREATE"] }
+    dbt_marts      = { role = "dbt", schema = "marts", privileges = ["USAGE", "CREATE"] }
+    dbt_ml         = { role = "dbt", schema = "ml", privileges = ["USAGE", "CREATE"] }
+    api_marts      = { role = "api", schema = "marts", privileges = ["USAGE"] }
+    api_ml         = { role = "api", schema = "ml", privileges = ["USAGE"] }
+    dbt_elementary = { role = "dbt", schema = "elementary", privileges = ["USAGE", "CREATE"] }
   }
 
   # Droits de lecture sur les tables créées par un autre rôle (owner)

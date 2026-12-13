@@ -5,6 +5,10 @@ models:
     description: >
       Table de faits. Grain : une ligne par transaction. Incrémentale : ne
       traite que les lignes chargées depuis la dernière exécution.
+    data_tests:
+      - elementary.volume_anomalies:
+          config:
+            severity: warn
     columns:
       - name: transaction_id
         data_tests:
@@ -49,7 +53,7 @@ models:
 
 unit_tests:
   - name: test_online_flag_and_hour
-    description: Une catégorie _net est un paiement en ligne ; l'heure est extraite de la date.
+    description: "Une catégorie _net est un paiement en ligne ; l'heure est extraite de la date."
     model: fct_transactions
     overrides:
       macros:

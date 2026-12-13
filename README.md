@@ -50,6 +50,7 @@ make dbt-build          # construire les modèles et lancer les tests
 make dbt-freshness      # vérifier la fraîcheur de la source
 make dbt-docs           # documentation et lineage (Ctrl+C pour arrêter)
 make dbt-full-refresh   # tout reconstruire (après un changement de logique)
+make elementary-init    # une seule fois après l'installation : crée les tables d'Elementary
 ```
 
 ## Commandes utiles
