@@ -1,0 +1,13 @@
+name: fraudlens
+version: "1.0.0"
+profile: fraudlens
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  fraudlens:
+    staging:
+      +schema: staging
+      +materialized: view

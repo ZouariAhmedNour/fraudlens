@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Données brutes chargées par le pipeline d'ingestion.
+    tables:
+      - name: transactions
+        description: Une ligne par transaction Sparkov, telle que reçue.
+        loaded_at_field: loaded_at
+        freshness:
+          warn_after: { count: 1, period: day }
+          error_after: { count: 7, period: day }
+        columns:
+          - name: trans_num
+            data_tests:
+              - not_null

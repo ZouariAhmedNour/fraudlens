@@ -24,6 +24,11 @@ jobs:
       - name: Test
         run: make test
 
+      - name: dbt parse
+        run: uv run dbt parse --project-dir dbt --profiles-dir dbt
+        env:
+          DBT_PG_PASSWORD: ci-not-used
+
       - name: Validate docker-compose
         run: docker compose --env-file .env.example config --quiet
 
