@@ -9,7 +9,7 @@ export TF_VAR_pg_admin_password = $(POSTGRES_PASSWORD)
 export TF_VAR_pg_port = $(POSTGRES_PORT)
 export TF_VAR_pg_database = $(POSTGRES_DB)
 
-.PHONY: install lint format test up down ps logs s3-ls tf-init tf-plan tf-apply tf-fmt tf-output land ingest
+.PHONY: install lint format test up down ps logs s3-ls tf-init tf-plan tf-apply tf-fmt tf-output land ingest dbt-debug dbt-build dbt-freshness dbt-docs
 
 install:
 	uv sync
@@ -67,3 +67,19 @@ land:
 
 ingest:
 	uv run fraudlens ingest --date $(DATE)
+
+DBT := uv run dbt
+DBT_ARGS := --project-dir dbt --profiles-dir dbt
+
+dbt-debug:
+	$(DBT) debug $(DBT_ARGS)
+
+dbt-build:
+	$(DBT) build $(DBT_ARGS)
+
+dbt-freshness:
+	$(DBT) source freshness $(DBT_ARGS)
+
+dbt-docs:
+	$(DBT) docs generate $(DBT_ARGS)
+	$(DBT) docs serve $(DBT_ARGS)

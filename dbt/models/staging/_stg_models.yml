@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: >
+      Une ligne par transaction. Données brutes renommées, typées, nettoyées
+      et pseudonymisées (numéro de carte remplacé par son empreinte MD5,
+      nom et adresse du client supprimés).
+    columns:
+      - name: transaction_id
+        description: Identifiant unique de la transaction.
+        data_tests:
+          - not_null
+          - unique
+      - name: card_id
+        description: Empreinte MD5 du numéro de carte.
+        data_tests:
+          - not_null
+      - name: transaction_at
+        data_tests:
+          - not_null
+      - name: category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - entertainment
+                  - food_dining
+                  - gas_transport
+                  - grocery_net
+                  - grocery_pos
+                  - health_fitness
+                  - home
+                  - kids_pets
+                  - misc_net
+                  - misc_pos
+                  - personal_care
+                  - shopping_net
+                  - shopping_pos
+                  - travel
+      - name: amount
+        description: Montant en dollars.
+        data_tests:
+          - not_null
+      - name: is_fraud
+        description: Vrai si la transaction est une fraude avérée.
+        data_tests:
+          - not_null
