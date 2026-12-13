@@ -36,6 +36,22 @@ make tf-output   # mots de passe des rôles (secret, ne pas partager)
 Terraform ; une seule identité S3 est utilisée. Le moindre privilège est
 appliqué côté PostgreSQL.
 
+## Transformations (dbt)
+
+dbt transforme les données brutes en trois couches : `staging` (nettoyage,
+pseudonymisation), `intermediate` (logique réutilisable) et `marts` (modèle en
+étoile : `fct_transactions`, `dim_cards`, `dim_merchants`). La table de faits
+est incrémentale : chaque exécution ne traite que les lignes chargées depuis la
+précédente.
+
+```bash
+make dbt-debug          # tester la connexion (rôle dbt)
+make dbt-build          # construire les modèles et lancer les tests
+make dbt-freshness      # vérifier la fraîcheur de la source
+make dbt-docs           # documentation et lineage (Ctrl+C pour arrêter)
+make dbt-full-refresh   # tout reconstruire (après un changement de logique)
+```
+
 ## Commandes utiles
 
 | Commande | Rôle |
