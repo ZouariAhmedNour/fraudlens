@@ -4,13 +4,13 @@ locals {
 
   # Droits sur les schémas : USAGE = voir le schéma, CREATE = y créer des tables
   schema_grants = {
-    ingestion_raw = { role = "ingestion", schema = "raw", privileges = ["USAGE", "CREATE"] }
-    dbt_raw       = { role = "dbt", schema = "raw", privileges = ["USAGE"] }
-    dbt_staging   = { role = "dbt", schema = "staging", privileges = ["USAGE", "CREATE"] }
-    dbt_marts     = { role = "dbt", schema = "marts", privileges = ["USAGE", "CREATE"] }
-    dbt_ml        = { role = "dbt", schema = "ml", privileges = ["USAGE", "CREATE"] }
-    api_marts     = { role = "api", schema = "marts", privileges = ["USAGE"] }
-    api_ml        = { role = "api", schema = "ml", privileges = ["USAGE"] }
+    ingestion_raw  = { role = "ingestion", schema = "raw", privileges = ["USAGE", "CREATE"] }
+    dbt_raw        = { role = "dbt", schema = "raw", privileges = ["USAGE"] }
+    dbt_staging    = { role = "dbt", schema = "staging", privileges = ["USAGE", "CREATE"] }
+    dbt_marts      = { role = "dbt", schema = "marts", privileges = ["USAGE", "CREATE"] }
+    dbt_ml         = { role = "dbt", schema = "ml", privileges = ["USAGE", "CREATE"] }
+    api_marts      = { role = "api", schema = "marts", privileges = ["USAGE"] }
+    api_ml         = { role = "api", schema = "ml", privileges = ["USAGE"] }
     dbt_elementary = { role = "dbt", schema = "elementary", privileges = ["USAGE", "CREATE"] }
   }
 
