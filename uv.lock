@@ -1191,6 +1191,7 @@ dependencies = [
     { name = "pandera" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pyarrow" },
+    { name = "pydantic" },
     { name = "typer" },
 ]
 
@@ -1214,6 +1215,7 @@ requires-dist = [
     { name = "pandera", specifier = ">=0.36.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
     { name = "pyarrow", specifier = ">=26.0.1" },
+    { name = "pydantic", specifier = ">=2.14.4" },
     { name = "typer", specifier = ">=0.29.3" },
 ]
 
@@ -1225,7 +1227,7 @@ dev = [
     { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.6" },
-    { name = "testcontainers", extras = ["postgres"], specifier = ">=4.15.0" },
+    { name = "testcontainers", extras = ["kafka", "postgres"], specifier = ">=4.15.0" },
 ]
 
 [[package]]

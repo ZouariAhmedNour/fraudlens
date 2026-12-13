@@ -9,7 +9,7 @@ export TF_VAR_pg_admin_password = $(POSTGRES_PASSWORD)
 export TF_VAR_pg_port = $(POSTGRES_PORT)
 export TF_VAR_pg_database = $(POSTGRES_DB)
 
-.PHONY: install lint format test up down ps logs s3-ls tf-init tf-plan tf-apply tf-fmt tf-output land ingest dbt-debug dbt-build dbt-freshness dbt-docs dbt-full-refresh dbt-deps edr-report elementary-init kafka-topics kafka-describe replay
+.PHONY: install lint format test up down ps logs s3-ls tf-init tf-plan tf-apply tf-fmt tf-output land ingest dbt-debug dbt-build dbt-freshness dbt-docs dbt-full-refresh dbt-deps edr-report elementary-init kafka-topics kafka-describe replay consume
 
 install:
 	uv sync
@@ -112,3 +112,6 @@ LIMIT ?= 1000
 
 replay:
 	uv run fraudlens replay --source data/raw/fraudTest.csv --rate $(RATE) --limit $(LIMIT)
+
+consume:
+	uv run fraudlens consume
