@@ -9,7 +9,7 @@ export TF_VAR_pg_admin_password = $(POSTGRES_PASSWORD)
 export TF_VAR_pg_port = $(POSTGRES_PORT)
 export TF_VAR_pg_database = $(POSTGRES_DB)
 
-.PHONY: install lint format test up down ps logs s3-ls tf-init tf-plan tf-apply tf-fmt tf-output land ingest dbt-debug dbt-build dbt-freshness dbt-docs dbt-full-refresh dbt-deps edr-report elementary-init
+.PHONY: install lint format test up down ps logs s3-ls tf-init tf-plan tf-apply tf-fmt tf-output land ingest dbt-debug dbt-build dbt-freshness dbt-docs dbt-full-refresh dbt-deps edr-report elementary-init kafka-topics kafka-describe replay
 
 install:
 	uv sync
@@ -95,3 +95,20 @@ edr-report:
 
 elementary-init:
 	$(DBT) run --select elementary $(DBT_ARGS)
+
+KAFKA_BIN := docker exec fraudlens-kafka /opt/kafka/bin
+KAFKA_SERVER := --bootstrap-server localhost:9092
+
+kafka-topics:
+	$(KAFKA_BIN)/kafka-topics.sh $(KAFKA_SERVER) --create --if-not-exists --topic transactions --partitions 3 --replication-factor 1
+	$(KAFKA_BIN)/kafka-topics.sh $(KAFKA_SERVER) --create --if-not-exists --topic transactions.dlq --partitions 1 --replication-factor 1
+	$(KAFKA_BIN)/kafka-topics.sh $(KAFKA_SERVER) --create --if-not-exists --topic alerts --partitions 3 --replication-factor 1
+
+kafka-describe:
+	$(KAFKA_BIN)/kafka-topics.sh $(KAFKA_SERVER) --describe
+
+RATE ?= 50
+LIMIT ?= 1000
+
+replay:
+	uv run fraudlens replay --source data/raw/fraudTest.csv --rate $(RATE) --limit $(LIMIT)
