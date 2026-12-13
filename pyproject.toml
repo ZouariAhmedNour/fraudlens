@@ -8,13 +8,16 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "boto3>=1.44.23",
     "pandas>=3.1.2",
     "pandera>=0.36.0",
+    "psycopg[binary]>=3.3.10",
     "pyarrow>=26.0.1",
+    "typer>=0.29.3",
 ]
 
 [project.scripts]
-fraudlens = "fraudlens:main"
+fraudlens = "fraudlens.cli:app"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
@@ -24,9 +27,11 @@ build-backend = "uv_build"
 dev = [
     "jupyter>=1.1.1",
     "matplotlib>=3.11.2",
+    "moto[s3]>=5.2.7",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+    "testcontainers[postgres]>=4.15.0",
 ]
 
 [tool.ruff]

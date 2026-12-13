@@ -1,2 +1,2 @@
 def main() -> None:
-    print("Hello from fraudlens!")
+    print("FraudLens : détection de fraude sur des transactions par carte.")

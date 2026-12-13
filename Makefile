@@ -9,7 +9,7 @@ export TF_VAR_pg_admin_password = $(POSTGRES_PASSWORD)
 export TF_VAR_pg_port = $(POSTGRES_PORT)
 export TF_VAR_pg_database = $(POSTGRES_DB)
 
-.PHONY: install lint format test up down ps logs s3-ls tf-init tf-plan tf-apply tf-fmt tf-output
+.PHONY: install lint format test up down ps logs s3-ls tf-init tf-plan tf-apply tf-fmt tf-output land ingest
 
 install:
 	uv sync
@@ -61,3 +61,9 @@ tf-output:
 check-data:
 	uv run python -m fraudlens.contracts data/raw/fraudTrain.csv
 	uv run python -m fraudlens.contracts data/raw/fraudTest.csv
+
+land:
+	uv run fraudlens land --source data/raw/fraudTrain.csv
+
+ingest:
+	uv run fraudlens ingest --date $(DATE)
