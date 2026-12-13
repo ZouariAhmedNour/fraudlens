@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: fct_transactions
+    description: >
+      Table de faits. Grain : une ligne par transaction. Incrémentale : ne
+      traite que les lignes chargées depuis la dernière exécution.
+    columns:
+      - name: transaction_id
+        data_tests:
+          - unique
+          - not_null
+      - name: card_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cards')
+                field: card_id
+      - name: merchant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_merchants')
+                field: merchant_id
+      - name: transaction_hour
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+                quote: false
+
+  - name: dim_cards
+    description: "Dimension carte. Grain : une ligne par carte (profil du porteur)."
+    columns:
+      - name: card_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_merchants
+    description: "Dimension marchand. Grain : une ligne par marchand."
+    columns:
+      - name: merchant_id
+        data_tests:
+          - unique
+          - not_null
+
+unit_tests:
+  - name: test_online_flag_and_hour
+    description: Une catégorie _net est un paiement en ligne ; l'heure est extraite de la date.
+    model: fct_transactions
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('stg_transactions')
+        rows:
+          - { transaction_id: t1, category: shopping_net, transaction_at: "2019-01-01 23:15:00" }
+          - { transaction_id: t2, category: grocery_pos, transaction_at: "2019-01-01 08:05:00" }
+    expect:
+      rows:
+        - { transaction_id: t1, is_online: true, transaction_hour: 23 }
+        - { transaction_id: t2, is_online: false, transaction_hour: 8 }
