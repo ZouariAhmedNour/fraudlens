@@ -85,20 +85,45 @@ def ensure_partition(conn: psycopg.Connection, day: date) -> None:
     conn.execute(query)
 
 
+def _ensure_structure(conn: psycopg.Connection, days) -> None:
+    """Table, index et partitions mensuelles nécessaires pour ces jours."""
+    conn.execute(CREATE_TABLE)
+    conn.execute(CREATE_INDEX)
+    for month_start in {day.replace(day=1) for day in days}:
+        ensure_partition(conn, month_start)
+
+
+def _copy_rows(conn: psycopg.Connection, table: sql.Composable, df: pd.DataFrame) -> None:
+    rows = [tuple(record[column] for column in COLUMNS) for record in df.to_dict("records")]
+    copy_query = sql.SQL("COPY {} ({}) FROM STDIN").format(
+        table, sql.SQL(", ").join(sql.Identifier(column) for column in COLUMNS)
+    )
+    with conn.cursor() as cursor, cursor.copy(copy_query) as copy:
+        for row in rows:
+            copy.write_row(row)
+
+
 def load_day(conn: psycopg.Connection, day: date, df: pd.DataFrame) -> int:
     """Remplace les transactions d'une journée. Idempotent."""
-    rows = [tuple(record[column] for column in COLUMNS) for record in df.to_dict("records")]
-    copy_query = sql.SQL("COPY raw.transactions ({}) FROM STDIN").format(
-        sql.SQL(", ").join(sql.Identifier(column) for column in COLUMNS)
-    )
-
     with conn.transaction():
-        conn.execute(CREATE_TABLE)
-        conn.execute(CREATE_INDEX)
-        ensure_partition(conn, day)
+        _ensure_structure(conn, [day])
         conn.execute("DELETE FROM raw.transactions WHERE trans_date = %s", (day,))
-        with conn.cursor() as cursor, cursor.copy(copy_query) as copy:
-            for row in rows:
-                copy.write_row(row)
+        _copy_rows(conn, sql.SQL("raw.transactions"), df)
+    return len(df)
 
-    return len(rows)
+
+def upsert_transactions(conn: psycopg.Connection, df: pd.DataFrame) -> int:
+    """Insère des transactions en ignorant celles déjà présentes. Renvoie le nombre insérées."""
+    if df.empty:
+        return 0
+    with conn.transaction():
+        _ensure_structure(conn, set(df.trans_date))
+        conn.execute(
+            "CREATE TEMP TABLE incoming (LIKE raw.transactions INCLUDING DEFAULTS) ON COMMIT DROP"
+        )
+        _copy_rows(conn, sql.Identifier("incoming"), df)
+        cursor = conn.execute(
+            "INSERT INTO raw.transactions SELECT * FROM incoming "
+            "ON CONFLICT (trans_num, trans_date) DO NOTHING"
+        )
+        return cursor.rowcount
