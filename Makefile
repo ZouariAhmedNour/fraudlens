@@ -9,7 +9,7 @@ export TF_VAR_pg_admin_password = $(POSTGRES_PASSWORD)
 export TF_VAR_pg_port = $(POSTGRES_PORT)
 export TF_VAR_pg_database = $(POSTGRES_DB)
 
-.PHONY: install lint format test up down ps logs s3-ls tf-init tf-plan tf-apply tf-fmt tf-output land ingest dbt-debug dbt-build dbt-freshness dbt-docs dbt-full-refresh
+.PHONY: install lint format test up down ps logs s3-ls tf-init tf-plan tf-apply tf-fmt tf-output land ingest dbt-debug dbt-build dbt-freshness dbt-docs dbt-full-refresh dbt-deps edr-report elementary-init
 
 install:
 	uv sync
@@ -86,3 +86,12 @@ dbt-docs:
 
 dbt-full-refresh:
 	$(DBT) build --full-refresh $(DBT_ARGS)
+
+dbt-deps:
+	$(DBT) deps $(DBT_ARGS)
+
+edr-report:
+	uvx --from "elementary-data[postgres]" edr report --project-dir dbt --profiles-dir dbt
+
+elementary-init:
+	$(DBT) run --select elementary $(DBT_ARGS)

@@ -25,7 +25,9 @@ jobs:
         run: make test
 
       - name: dbt parse
-        run: uv run dbt parse --project-dir dbt --profiles-dir dbt
+        run: |
+          uv run dbt deps --project-dir dbt --profiles-dir dbt
+          uv run dbt parse --project-dir dbt --profiles-dir dbt
         env:
           DBT_PG_PASSWORD: ci-not-used
 
